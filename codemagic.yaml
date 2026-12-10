@@ -3,18 +3,16 @@ workflows:
   imperator-android:
     name: IMPERATOR Android APK
     max_build_duration: 60
+
     environment:
       vars:
         PACKAGE_NAME: "com.imperator.controller"
-      android_signing:
-        - keystore_reference
-      groups: []
-      flutter: stable
+
     scripts:
       - name: Build Android APK
         script: |
           chmod +x gradlew
           ./gradlew assembleDebug
+
     artifacts:
       - app/build/outputs/apk/debug/*.apk
-
