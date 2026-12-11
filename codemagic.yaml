@@ -4,15 +4,13 @@ workflows:
     name: IMPERATOR Android APK
     max_build_duration: 60
 
-    environment:
-      vars:
-        PACKAGE_NAME: "com.imperator.controller"
-
     scripts:
-      - name: Build Android APK
+      - name: Install Gradle and Build APK
         script: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          set -e
+          curl -L https://services.gradle.org/distributions/gradle-8.9-bin.zip -o /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          /tmp/gradle-8.9/bin/gradle assembleDebug
 
     artifacts:
       - app/build/outputs/apk/debug/*.apk
